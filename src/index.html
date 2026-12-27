@@ -1,0 +1,4 @@
+<!doctype html>
+<html><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B Browser</title>
+<style>body{margin:0;font:14px system-ui;background:#17191d;color:#eee}header{display:flex;gap:8px;padding:12px;background:#242830}input{padding:10px;border:0;border-radius:6px;flex:1}button{padding:10px 16px;border:0;border-radius:6px}#view{width:100%;height:calc(100vh - 60px);object-fit:contain;background:#111}#status{padding:8px}</style></head>
+<body><header><input id="server" placeholder="https://your-b-server"><input id="token" type="password" placeholder="Access token"><input id="url" value="https://example.com"><button id="go">Go</button></header><div id="status">Disconnected</div><img id="view" alt="Remote browser view"><script src="renderer.js"></script></body></html>
