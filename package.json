@@ -1,0 +1,18 @@
+{
+  "name": "b-windows",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis" },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.bombless.browser",
+    "productName": "B Browser",
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": ["nsis", "zip"], "artifactName": "${productName}-${version}-${arch}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
