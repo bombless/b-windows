@@ -17,6 +17,13 @@ async function refresh() {
   } catch (e) { $("status").textContent = e.message; }
 }
 $("view").addEventListener("click", async event => {
-  const rect = $("view").getBoundingClientRect();
-  await request(`/v1/profiles/${profileId}/events`, "POST", { type: "click", x: event.clientX - rect.left, y: event.clientY - rect.top });
+  try {
+    const rect = $("view").getBoundingClientRect();
+    const scaleX = $("view").naturalWidth / rect.width;
+    const scaleY = $("view").naturalHeight / rect.height;
+    await request(`/v1/profiles/${profileId}/input`, "POST", {
+      type: "click", x: (event.clientX - rect.left) * scaleX, y: (event.clientY - rect.top) * scaleY
+    });
+    await refresh();
+  } catch (e) { $("status").textContent = e.message; }
 });
